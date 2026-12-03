@@ -604,9 +604,8 @@
   </div>
 
   <script>
-    // URL padrão automática para quem abrir o site pela primeira vez.
-    // Substitua o valor abaixo pela sua URL definitiva antes de subir no GitHub.
-    const DEFAULT_URL = 'COLE_A_AQUI_A_URL_PADRAO';
+    // URL padrão vinculada para todos os usuários que abrirem ou logarem no painel
+    const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwKX3ZyzSqUeiqY_erwPCYdD61A9cePnSYzSK4WdBdliYKD6zpJRfK_m2I0f2n32_mB/exec';
 
     let todasCameras = [];
     let filtroStatus = 'TODAS';
@@ -648,10 +647,6 @@
 
     let itensKit = JSON.parse(localStorage.getItem('globo_kit_z200_items_v2') || 'null') || JSON.parse(JSON.stringify(kitPadraoInicial));
 
-    function urlEstaConfigurada(url) {
-      return Boolean(url && url !== 'COLE_A_AQUI_A_URL_PADRAO' && url !== 'COLE_AQUI_A_URL_PADRAO');
-    }
-
     window.onload = () => {
       if (!usuarioAtual) {
         document.getElementById('login-overlay').style.display = 'flex';
@@ -663,21 +658,10 @@
       renderizarKit();
       iniciarRelogio();
 
-      document.getElementById('script-url').value = urlEstaConfigurada(apiUrl) ? apiUrl : '';
-      if (urlEstaConfigurada(apiUrl)) {
-        iniciarConexao();
-      } else {
-        marcarSemUrlConfigurada();
-      }
+      apiUrl = (localStorage.getItem('globo_appscript_url') || '').trim() || DEFAULT_URL;
+      document.getElementById('script-url').value = apiUrl;
+      iniciarConexao();
     };
-
-    function marcarSemUrlConfigurada() {
-      const syncDot = document.getElementById('sync-dot');
-      const syncText = document.getElementById('sync-text');
-      syncDot.classList.add('error');
-      syncText.style.color = '#ff9100';
-      syncText.textContent = 'URL não definida';
-    }
 
     function iniciarRelogio() {
       setInterval(() => {
@@ -701,9 +685,15 @@
       const cargo = document.getElementById('login-role').value;
       usuarioAtual = { nome, cargo };
       localStorage.setItem('globo_user_session', JSON.stringify(usuarioAtual));
+
+      // Garante que qualquer usuário que logar já fique vinculado à URL padrão
+      apiUrl = (localStorage.getItem('globo_appscript_url') || '').trim() || DEFAULT_URL;
+      localStorage.setItem('globo_appscript_url', apiUrl);
+      document.getElementById('script-url').value = apiUrl;
+
       document.getElementById('header-user-name').textContent = `${nome} · ${cargo}`;
       document.getElementById('login-overlay').style.display = 'none';
-      if (urlEstaConfigurada(apiUrl)) iniciarConexao();
+      iniciarConexao();
     }
 
     function fazerLogout() {
@@ -725,15 +715,11 @@
     }
 
     function restaurarUrlPadrao() {
-      localStorage.removeItem('globo_appscript_url');
       apiUrl = DEFAULT_URL;
-      document.getElementById('script-url').value = urlEstaConfigurada(DEFAULT_URL) ? DEFAULT_URL : '';
+      localStorage.setItem('globo_appscript_url', DEFAULT_URL);
+      document.getElementById('script-url').value = DEFAULT_URL;
       toggleConfigBar();
-      if (urlEstaConfigurada(apiUrl)) {
-        iniciarConexao();
-      } else {
-        marcarSemUrlConfigurada();
-      }
+      iniciarConexao();
     }
 
     function iniciarConexao() {
@@ -745,11 +731,6 @@
     async function buscarDados() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
-
-      if (!urlEstaConfigurada(apiUrl)) {
-        marcarSemUrlConfigurada();
-        return;
-      }
 
       try {
         const response = await fetch(apiUrl);
