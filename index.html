@@ -21,30 +21,44 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', sans-serif; }
     body { background-color: var(--bg-dark); color: var(--text-main); min-height: 100vh; display: flex; flex-direction: column; overflow-x: hidden; }
 
-    /* Tela de Login */
+    /* Tela de Login / Registro */
     .login-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 17, 21, 0.95); backdrop-filter: blur(16px);
-      display: flex; justify-content: center; align-items: center; z-index: 2000;
+      background: rgba(15, 17, 21, 0.96); backdrop-filter: blur(16px);
+      display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 1rem;
     }
     .login-card {
       background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 20px;
-      padding: 2.5rem; width: 100%; max-width: 420px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
-      display: flex; flex-direction: column; gap: 1.5rem; text-align: center;
+      padding: 2.25rem; width: 100%; max-width: 440px; box-shadow: 0 25px 50px rgba(0,0,0,0.8);
+      display: flex; flex-direction: column; gap: 1.25rem; text-align: center;
     }
-    .login-brand { display: flex; flex-direction: column; align-items: center; gap: 12px; }
-    .login-input-group { display: flex; flex-direction: column; gap: 8px; text-align: left; }
-    .login-input-group label { font-size: 0.8rem; color: var(--text-muted); }
+    .login-brand { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+    .auth-switch-tabs {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 6px;
+      background: rgba(0,0,0,0.35); padding: 4px; border-radius: 12px; border: 1px solid var(--border-card);
+    }
+    .auth-switch-btn {
+      background: transparent; border: none; color: var(--text-muted); padding: 8px;
+      border-radius: 9px; font-size: 0.82rem; font-weight: 700; cursor: pointer; transition: all 0.2s;
+    }
+    .auth-switch-btn.active { background: var(--globo-blue); color: #fff; }
+    .auth-panel { display: none; flex-direction: column; gap: 1rem; }
+    .auth-panel.active { display: flex; }
+
+    .login-input-group { display: flex; flex-direction: column; gap: 6px; text-align: left; }
+    .login-input-group label { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; }
     .login-input-group input, .login-input-group select {
       background: rgba(0, 0, 0, 0.4); border: 1px solid var(--border-card);
-      border-radius: 10px; padding: 12px 14px; color: #fff; font-size: 0.9rem; outline: none;
+      border-radius: 10px; padding: 11px 13px; color: #fff; font-size: 0.9rem; outline: none;
     }
     .login-input-group input:focus, .login-input-group select:focus { border-color: var(--globo-blue); }
     .btn-login {
       background: var(--globo-blue); color: #fff; border: none; padding: 12px;
-      border-radius: 10px; font-weight: 700; font-size: 0.95rem; cursor: pointer; transition: opacity 0.2s;
+      border-radius: 10px; font-weight: 700; font-size: 0.92rem; cursor: pointer; transition: opacity 0.2s;
     }
-    .btn-login:hover { opacity: 0.9; }
+    .btn-login:hover { opacity: 0.92; }
+    .auth-feedback { font-size: 0.78rem; color: #ff8a80; text-align: left; min-height: 18px; }
+    .auth-feedback.ok { color: #00e676; }
 
     /* Header */
     header {
@@ -56,7 +70,7 @@
     .brand { display: flex; align-items: center; gap: 14px; }
     .globo-sphere {
       width: 34px; height: 34px; border-radius: 50%; background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.2); position: relative; overflow: hidden;
+      border: 1px solid rgba(59, 130, 246, 0.45); position: relative; overflow: hidden;
       box-shadow: 0 0 16px rgba(0, 176, 255, 0.35), inset 0 0 8px rgba(255, 255, 255, 0.15);
       display: flex; align-items: center; justify-content: center;
     }
@@ -76,7 +90,7 @@
 
     /* Pílula do Topo */
     .header-pill-container {
-      display: flex; align-items: center; gap: 8px;
+      display: flex; align-items: center; gap: 6px; flex-wrap: wrap;
       background: rgba(20, 23, 31, 0.9); border: 1px solid var(--border-card);
       padding: 6px; border-radius: 30px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);
     }
@@ -105,14 +119,14 @@
       box-shadow: 0 2px 10px rgba(37, 99, 235, 0.4);
     }
 
-    main { padding: 2rem; max-width: 1600px; margin: 0 auto; width: 100%; }
+    main { padding: 2rem; max-width: 1600px; margin: 0 auto; width: 100%; flex: 1; }
 
     .view-section { display: none; }
     .view-section.active { display: block; animation: fadeIn 0.25s ease; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Cabeçalho da Seção */
-    .section-title-area { margin-bottom: 1.5rem; }
+    .section-title-area { margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 12px; }
     .section-main-title { font-size: 1.35rem; font-weight: 800; color: #fff; letter-spacing: -0.3px; }
     .section-sub-title { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
 
@@ -163,11 +177,11 @@
       background: var(--bg-card); border: 1px solid var(--border-card); padding: 12px 16px; border-radius: 14px; flex-wrap: wrap;
     }
     .search-box-ref { flex: 1; min-width: 250px; }
-    .search-box-ref input {
+    .search-box-ref input, .controls-bar-ref select {
       width: 100%; background: rgba(0, 0, 0, 0.3); border: 1px solid var(--border-card);
       border-radius: 8px; padding: 10px 16px; color: var(--text-main); font-size: 0.9rem; outline: none;
     }
-    .search-box-ref input:focus { border-color: var(--globo-blue); }
+    .search-box-ref input:focus, .controls-bar-ref select:focus { border-color: var(--globo-blue); }
 
     .filter-tags-container { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
     .active-tag-pill {
@@ -191,10 +205,10 @@
       display: flex; flex-direction: column; gap: 1rem; cursor: pointer; transition: transform 0.2s, border-color 0.2s;
     }
     .camera-card:hover { transform: translateY(-4px); border-color: var(--globo-blue); }
-    .card-header { display: flex; justify-content: space-between; align-items: flex-start; }
+    .card-header { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
     .cam-id { font-size: 1.1rem; font-weight: 700; }
     .cam-model { font-size: 0.8rem; color: var(--text-muted); margin-top: 2px; }
-    .status-tag { font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; }
+    .status-tag { font-size: 0.7rem; font-weight: 700; padding: 4px 8px; border-radius: 6px; text-transform: uppercase; white-space: nowrap; }
     .status-tag.operacional, .status-tag.ativa { background: rgba(0, 230, 118, 0.15); color: #00e676; border: 1px solid rgba(0, 230, 118, 0.3); }
     .status-tag.manutencao { background: rgba(255, 145, 0, 0.15); color: #ff9100; border: 1px solid rgba(255, 145, 0, 0.3); }
     .status-tag.standby { background: rgba(41, 182, 246, 0.15); color: #29b6f6; border: 1px solid rgba(41, 182, 246, 0.3); }
@@ -203,7 +217,8 @@
     .specs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; background: rgba(0, 0, 0, 0.2); padding: 10px; border-radius: 8px; font-size: 0.8rem; }
     .spec-item label { display: block; color: var(--text-muted); font-size: 0.7rem; margin-bottom: 2px; }
     .spec-item span { font-weight: 600; }
-    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-card); padding-top: 8px; }
+    .card-footer { display: flex; justify-content: space-between; align-items: center; font-size: 0.75rem; color: var(--text-muted); border-top: 1px solid var(--border-card); padding-top: 8px; gap: 8px; flex-wrap: wrap; }
+    .service-badge-pill { background: rgba(255, 145, 0, 0.14); color: #ffab40; border: 1px solid rgba(255, 145, 0, 0.3); padding: 2px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; }
 
     /* Tabela */
     .table-container { background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; overflow-x: auto; }
@@ -211,6 +226,35 @@
     .data-table th { background: rgba(0,0,0,0.3); padding: 12px 16px; color: var(--text-muted); font-weight: 700; border-bottom: 1px solid var(--border-card); }
     .data-table td { padding: 12px 16px; border-bottom: 1px solid rgba(255,255,255,0.04); color: var(--text-main); }
     .data-table tr:hover { background: rgba(255,255,255,0.02); cursor: pointer; }
+
+    /* Aba Sprint (Relatório Mensal) */
+    .sprint-summary-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 1.5rem;
+    }
+    .sprint-stat-card {
+      background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 14px; padding: 16px 20px;
+    }
+    .sprint-stat-val { font-size: 1.7rem; font-weight: 800; color: #fff; line-height: 1.15; }
+    .sprint-stat-lbl { font-size: 0.72rem; color: var(--text-muted); text-transform: uppercase; font-weight: 700; margin-top: 6px; }
+    .sprint-ranking-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 1.5rem; margin-bottom: 1.5rem;
+    }
+    .ranking-card {
+      background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px; padding: 1.5rem;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .ranking-title { font-size: 0.95rem; font-weight: 800; color: #fff; border-bottom: 1px solid var(--border-card); padding-bottom: 10px; }
+    .ranking-row {
+      background: rgba(0,0,0,0.25); border: 1px solid rgba(255,255,255,0.04);
+      border-radius: 10px; padding: 12px; display: flex; flex-direction: column; gap: 6px;
+    }
+    .ranking-row-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .ranking-name { font-size: 0.88rem; font-weight: 700; color: #fff; }
+    .ranking-pill {
+      background: rgba(37, 99, 235, 0.22); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);
+      padding: 2px 9px; border-radius: 999px; font-size: 0.72rem; font-weight: 700; white-space: nowrap;
+    }
+    .ranking-sub { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
 
     /* Aba Kit Z200 */
     .kit-header-banner {
@@ -242,15 +286,33 @@
     .kit-item-desc { font-size: 0.8rem; color: #cbd5e1; line-height: 1.4; font-weight: 500; }
     .kit-item-meta { font-size: 0.72rem; color: #60a5fa; display: flex; justify-content: space-between; margin-top: 2px; }
 
-    /* Modais */
-    .config-bar {
-      background: rgba(26, 29, 36, 0.95); border: 1px solid var(--border-card);
-      border-radius: 12px; padding: 1rem; margin-bottom: 1.5rem; display: none; gap: 10px; align-items: center; flex-wrap: wrap;
+    /* Aba Configuração (Restrita ao vicaua) */
+    .config-panel-card {
+      background: var(--bg-card); border: 1px solid var(--border-card); border-radius: 16px;
+      padding: 1.5rem; display: flex; flex-direction: column; gap: 1rem; max-width: 860px;
     }
-    .config-bar.show { display: flex; }
-    .config-bar input { flex: 1; background: rgba(0,0,0,0.4); border: 1px solid var(--border-card); padding: 8px 12px; color: #fff; border-radius: 8px; min-width: 250px; }
-    .config-bar button { background: var(--globo-blue); color: #fff; border: none; padding: 8px 16px; border-radius: 8px; cursor: pointer; }
+    .config-status-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+      background: rgba(0,0,0,0.25); border: 1px solid var(--border-card); border-radius: 12px; padding: 12px 16px;
+    }
+    .config-bar-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; width: 100%; }
+    .config-bar-row input {
+      flex: 1; background: rgba(0,0,0,0.4); border: 1px solid var(--border-card);
+      padding: 10px 12px; color: #fff; border-radius: 8px; min-width: 260px; font-size: 0.85rem; outline: none;
+    }
+    .config-bar-row input:focus { border-color: var(--globo-blue); }
+    .config-bar-row button, .btn-secondary-dark {
+      background: var(--globo-blue); color: #fff; border: none; padding: 10px 15px;
+      border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 700;
+    }
+    .btn-secondary-dark { background: #374151; }
+    .config-error-msg { font-size: 0.8rem; color: #ff8a80; }
+    .restricted-box {
+      background: rgba(255, 23, 68, 0.08); border: 1px solid rgba(255, 23, 68, 0.3);
+      border-radius: 14px; padding: 1.5rem; max-width: 680px; color: #fecaca;
+    }
 
+    /* Modais */
     .modal-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.8);
       backdrop-filter: blur(8px); display: none; justify-content: center; align-items: center; z-index: 1000; padding: 1rem;
@@ -258,14 +320,14 @@
     .modal-overlay.active { display: flex; }
     .modal-container {
       background: #14171f; border: 1px solid var(--border-card); border-radius: 16px;
-      width: 100%; max-width: 720px; max-height: 90vh; overflow-y: auto;
+      width: 100%; max-width: 780px; max-height: 90vh; overflow-y: auto;
       box-shadow: 0 20px 40px rgba(0, 0, 0, 0.9); display: flex; flex-direction: column;
     }
     .modal-header { padding: 1.25rem 1.5rem; border-bottom: 1px solid var(--border-card); display: flex; justify-content: space-between; align-items: center; }
     .modal-close-btn { background: transparent; border: none; color: var(--text-muted); font-size: 1.5rem; cursor: pointer; }
     .modal-close-btn:hover { color: #fff; }
     .modal-body { padding: 1.5rem; display: flex; flex-direction: column; gap: 1.25rem; }
-    .modal-tabs { display: flex; gap: 10px; border-bottom: 1px solid var(--border-card); padding-bottom: 10px; }
+    .modal-tabs { display: flex; gap: 10px; border-bottom: 1px solid var(--border-card); padding-bottom: 10px; flex-wrap: wrap; }
     .modal-tab-btn {
       background: transparent; border: none; color: var(--text-muted); font-weight: 600; font-size: 0.85rem;
       padding: 8px 14px; cursor: pointer; border-radius: 6px; transition: all 0.2s;
@@ -273,6 +335,19 @@
     .modal-tab-btn.active { background: rgba(37, 99, 235, 0.2); color: #60a5fa; border-bottom: 2px solid var(--globo-blue); }
     .tab-content { display: none; }
     .tab-content.active { display: block; }
+
+    .service-record-card {
+      background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card);
+      border-radius: 12px; padding: 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px;
+    }
+    .service-record-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .service-record-codes { font-size: 0.85rem; font-weight: 800; color: #fff; }
+    .service-record-dates { font-size: 0.75rem; color: var(--text-muted); }
+    .service-pill-warranty { background: rgba(0, 230, 118, 0.14); color: #00e676; border: 1px solid rgba(0, 230, 118, 0.3); padding: 2px 8px; border-radius: 6px; font-size: 0.7rem; font-weight: 700; }
+    .service-grid-info { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; font-size: 0.8rem; }
+    .service-box-detail { background: rgba(0, 0, 0, 0.25); border-radius: 8px; padding: 10px; }
+    .service-box-detail label { display: block; font-size: 0.68rem; color: var(--text-muted); text-transform: uppercase; margin-bottom: 4px; font-weight: 700; }
+    .service-box-detail p { font-size: 0.82rem; color: #e5e7eb; line-height: 1.4; }
 
     .add-record-card { background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-card); border-radius: 12px; padding: 1.25rem; margin-bottom: 1.5rem; }
     .add-record-title { font-size: 0.8rem; font-weight: 700; color: #60a5fa; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
@@ -299,76 +374,138 @@
     .history-badge.manutencao { background: rgba(255, 145, 0, 0.2); color: #ff9100; border: 1px solid rgba(255, 145, 0, 0.4); }
     .history-text { font-size: 0.85rem; color: #d1d5db; line-height: 1.4; }
     .empty-state { text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.85rem; }
+
+    /* Assinatura no Rodapé */
+    .page-footer {
+      border-top: 1px solid var(--border-card);
+      padding: 1.25rem 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      background: rgba(15, 17, 21, 0.75);
+    }
+    .signature-name {
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: 0.2px;
+    }
   </style>
 </head>
 <body>
 
-  <!-- Tela de Login -->
+  <!-- Tela de Login / Registro de Perfil -->
   <div class="login-overlay" id="login-overlay">
     <div class="login-card">
       <div class="login-brand">
-        <div class="globo-sphere"><div class="globo-inner"></div></div>
+        <div class="globo-sphere">
+          <div class="globo-inner"></div>
+          <svg viewBox="0 0 36 36" width="34" height="34" style="position: absolute; inset: 0; pointer-events: none;">
+            <circle cx="18" cy="18" r="14.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="22 8" />
+            <circle cx="18" cy="18" r="5" fill="rgba(15,17,21,0.45)" stroke="rgba(255,255,255,0.75)" stroke-width="1.3" />
+            <circle cx="16.5" cy="16.5" r="1.4" fill="#ffffff" />
+          </svg>
+        </div>
         <h2 style="font-size: 1.3rem;">Painel de Controle <br><span class="sony-tag">Sony Z200</span></h2>
       </div>
-      <div class="login-input-group">
-        <label>Nome do Colaborador</label>
-        <input type="text" id="login-username" placeholder="Ex: victor">
+
+      <div class="auth-switch-tabs">
+        <button type="button" class="auth-switch-btn active" id="tab-auth-login" onclick="alternarModoAuth('login')">Entrar</button>
+        <button type="button" class="auth-switch-btn" id="tab-auth-register" onclick="alternarModoAuth('register')">Criar Perfil</button>
       </div>
-      <div class="login-input-group">
-        <label>Perfil / Equipe</label>
-        <select id="login-role">
-          <option value="CMI">CMI</option>
-          <option value="Parceria SP">Parceria SP</option>
-        </select>
+
+      <!-- Painel Entrar -->
+      <div class="auth-panel active" id="panel-auth-login">
+        <div class="login-input-group">
+          <label>Nome do Colaborador</label>
+          <input type="text" id="login-username" autocomplete="username">
+        </div>
+        <div class="login-input-group">
+          <label>Equipe</label>
+          <select id="login-role">
+            <option value="CMI">CMI</option>
+            <option value="Parceria SP">Parceria SP</option>
+          </select>
+        </div>
+        <div class="login-input-group">
+          <label>Senha</label>
+          <input type="password" id="login-password" autocomplete="current-password">
+        </div>
+        <div class="auth-feedback" id="login-feedback"></div>
+        <button type="button" class="btn-login" onclick="efetuarLogin()">Acessar Painel</button>
       </div>
-      <button class="btn-login" onclick="efetuarLogin()">Acessar Painel</button>
+
+      <!-- Painel Criar Perfil -->
+      <div class="auth-panel" id="panel-auth-register">
+        <div class="login-input-group">
+          <label>Novo Nome de Colaborador</label>
+          <input type="text" id="reg-username" autocomplete="off">
+        </div>
+        <div class="login-input-group">
+          <label>Equipe</label>
+          <select id="reg-role">
+            <option value="CMI">CMI</option>
+            <option value="Parceria SP">Parceria SP</option>
+          </select>
+        </div>
+        <div class="login-input-group">
+          <label>Criar Senha</label>
+          <input type="password" id="reg-password" autocomplete="new-password">
+        </div>
+        <div class="login-input-group">
+          <label>Confirmar Senha</label>
+          <input type="password" id="reg-password-confirm" autocomplete="new-password">
+        </div>
+        <div class="auth-feedback" id="reg-feedback"></div>
+        <button type="button" class="btn-login" onclick="registrarNovoPerfil()">Salvar e Entrar</button>
+      </div>
     </div>
   </div>
 
   <header>
     <div class="brand">
-      <div class="globo-sphere"><div class="globo-inner"></div></div>
+      <div class="globo-sphere">
+        <div class="globo-inner"></div>
+        <svg viewBox="0 0 36 36" width="34" height="34" style="position: absolute; inset: 0; pointer-events: none;">
+          <circle cx="18" cy="18" r="14.5" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" stroke-dasharray="22 8" />
+          <circle cx="18" cy="18" r="5" fill="rgba(15,17,21,0.45)" stroke="rgba(255,255,255,0.75)" stroke-width="1.3" />
+          <circle cx="16.5" cy="16.5" r="1.4" fill="#ffffff" />
+        </svg>
+      </div>
       <h1>Controle de Câmeras <span class="sony-tag">Sony Z200</span></h1>
     </div>
 
     <!-- Pílula Unificada no Topo -->
     <div class="header-pill-container">
-      <div class="pill-item" onclick="toggleConfigBar()" title="Alterar URL ou Perfil">
+      <div class="pill-item" onclick="fazerLogout()" title="Trocar Usuário ou Registrar Perfil">
         <div class="user-avatar-badge">👤</div>
-        <span id="header-user-name" style="color: #fff; font-weight: 700;">victor · Parceria SP</span>
-      </div>
-      <div class="pill-item">
-        <div class="status-dot" id="sync-dot"></div>
-        <span id="sync-text" style="color: #00e676; font-weight: 600;">Ao vivo</span>
-        <span id="sync-clock" style="color: var(--text-muted); font-variant-numeric: tabular-nums;">14:46:26</span>
+        <span id="header-user-name" style="color: #fff; font-weight: 700;">Usuário</span>
       </div>
       <button class="nav-tab-pill active" id="nav-btn-frota" onclick="alternarVisaoPrincipal('frota', this)">
         🎥 Frota Z200
       </button>
+      <button class="nav-tab-pill" id="nav-btn-sprint" onclick="alternarVisaoPrincipal('sprint', this)">
+        📊 Sprint
+      </button>
       <button class="nav-tab-pill" id="nav-btn-kit" onclick="alternarVisaoPrincipal('kit', this)">
         📦 Kit Z200
+      </button>
+      <button class="nav-tab-pill" id="nav-btn-config" onclick="alternarVisaoPrincipal('config', this)" title="Configuração (Restrita a vicaua)">
+        ⚙️ Configuração
       </button>
     </div>
   </header>
 
   <main>
-    <!-- Barra de Configuração -->
-    <div class="config-bar" id="config-bar">
-      <label style="font-size: 0.8rem; color: var(--text-muted);">URL da Fonte de Dados:</label>
-      <input type="text" id="script-url" placeholder="Cole a URL padrão ou personalizada aqui...">
-      <button onclick="salvarApiUrl()">Salvar URL</button>
-      <button onclick="restaurarUrlPadrao()" style="background: #374151;">Restaurar Padrão</button>
-      <button onclick="fazerLogout()" style="background: #ff1744;">Trocar Usuário</button>
-    </div>
-
     <!-- ========================================== -->
     <!-- VISÃO 1: DASHBOARD PRINCIPAL (FROTA)       -->
     <!-- ========================================== -->
     <div id="view-frota" class="view-section active">
       
       <div class="section-title-area">
-        <div class="section-main-title">Frota Sony PXW-Z200</div>
-        <div class="section-sub-title" id="fleet-sub-info">Jornalismo SP · atualizado agora</div>
+        <div>
+          <div class="section-main-title">Frota Sony PXW-Z200</div>
+          <div class="section-sub-title" id="fleet-sub-info">Jornalismo SP · atualizado agora</div>
+        </div>
       </div>
 
       <!-- Superior: Saúde da Frota (Dinâmico por Local) + Alocação Interativa -->
@@ -465,7 +602,81 @@
     </div>
 
     <!-- ========================================== -->
-    <!-- VISÃO 2: ABA KIT Z200 (EDITÁVEL)           -->
+    <!-- VISÃO 2: ABA SPRINT (RELATÓRIO MENSAL)     -->
+    <!-- ========================================== -->
+    <div id="view-sprint" class="view-section">
+      <div class="section-title-area">
+        <div>
+          <div class="section-main-title">Relatório Mensal da Sprint</div>
+          <div class="section-sub-title" id="sprint-subtitle">Consolidado mensal de câmeras com mais ocorrências e problemas mais frequentes para gerente e gestor</div>
+        </div>
+      </div>
+
+      <div class="controls-bar-ref">
+        <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <label for="sprint-month-select" style="font-size: 0.82rem; color: var(--text-muted); font-weight: 700;">Mês de Referência:</label>
+          <select id="sprint-month-select" style="width: auto; min-width: 210px;" onchange="renderizarSprint()">
+            <option value="2026-12">Dezembro / 2026</option>
+            <option value="2026-11">Novembro / 2026</option>
+            <option value="2026-10">Outubro / 2026</option>
+            <option value="2026-09">Setembro / 2026</option>
+          </select>
+        </div>
+        <div style="font-size: 0.78rem; color: var(--text-muted);">
+          Baseado na data de entrada dos chamados e reparos registrados
+        </div>
+      </div>
+
+      <div class="sprint-summary-grid">
+        <div class="sprint-stat-card">
+          <div class="sprint-stat-val" id="sprint-total-chamados">0</div>
+          <div class="sprint-stat-lbl">Chamados no Mês</div>
+        </div>
+        <div class="sprint-stat-card">
+          <div class="sprint-stat-val" id="sprint-total-cameras">0</div>
+          <div class="sprint-stat-lbl">Câmeras Afetadas</div>
+        </div>
+        <div class="sprint-stat-card">
+          <div class="sprint-stat-val" id="sprint-top-camera">-</div>
+          <div class="sprint-stat-lbl">Câmera com Mais Problemas</div>
+        </div>
+        <div class="sprint-stat-card">
+          <div class="sprint-stat-val" id="sprint-avg-reparo">0d</div>
+          <div class="sprint-stat-lbl">Tempo Médio de Reparo</div>
+        </div>
+      </div>
+
+      <div class="sprint-ranking-grid">
+        <div class="ranking-card">
+          <div class="ranking-title">🎥 Câmeras que Mais Deram Problema no Mês</div>
+          <div id="sprint-top-cameras-list"></div>
+        </div>
+        <div class="ranking-card">
+          <div class="ranking-title">⚠️ Problemas que Mais Ocorreram no Mês</div>
+          <div id="sprint-top-problems-list"></div>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Entrada</th>
+              <th>Chamado</th>
+              <th>Câmera</th>
+              <th>Ativo / Serial</th>
+              <th>Defeito</th>
+              <th>Status / Ação</th>
+              <th>Reparo (Dias)</th>
+            </tr>
+          </thead>
+          <tbody id="sprint-table-body"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ========================================== -->
+    <!-- VISÃO 3: ABA KIT Z200 (EDITÁVEL)           -->
     <!-- ========================================== -->
     <div id="view-kit" class="view-section">
       <div class="kit-header-banner">
@@ -496,9 +707,54 @@
 
       <div class="kit-categories-grid" id="kit-categories-grid"></div>
     </div>
+
+    <!-- ========================================== -->
+    <!-- VISÃO 4: ABA CONFIGURAÇÃO (RESTRITA)       -->
+    <!-- ========================================== -->
+    <div id="view-config" class="view-section">
+      <div class="section-title-area">
+        <div>
+          <div class="section-main-title">⚙️ Configuração do Sistema</div>
+          <div class="section-sub-title">Status de conexão em tempo real e URL da fonte de dados (Apps Script)</div>
+        </div>
+      </div>
+
+      <div id="config-restricted-msg" class="restricted-box" style="display: none;">
+        <h3 style="font-size: 1rem; margin-bottom: 6px;">Acesso Restrito</h3>
+        <p style="font-size: 0.85rem; line-height: 1.5;">
+          Esta aba de configuração é exclusiva para o login <strong>vicaua</strong>. Entre com o usuário <strong>vicaua</strong> para alterar a URL do Apps Script ou gerenciar a conexão.
+        </p>
+      </div>
+
+      <div id="config-admin-panel" class="config-panel-card" style="display: none;">
+        <div class="config-status-row">
+          <div style="display: flex; align-items: center; gap: 10px;">
+            <div class="status-dot" id="sync-dot"></div>
+            <span id="sync-text" style="color: #00e676; font-weight: 700; font-size: 0.9rem;">Ao vivo</span>
+            <span id="sync-clock" style="color: var(--text-muted); font-size: 0.85rem; font-variant-numeric: tabular-nums;">00:00:00</span>
+          </div>
+          <button type="button" class="btn-secondary-dark" onclick="buscarDados()">Atualizar Agora</button>
+        </div>
+
+        <div class="login-input-group">
+          <label>URL da Fonte de Dados (Google Apps Script)</label>
+          <div class="config-bar-row">
+            <input type="text" id="script-url" placeholder="Cole a URL do Google Apps Script aqui...">
+            <button type="button" onclick="salvarApiUrl()">Salvar e Testar</button>
+            <button type="button" class="btn-secondary-dark" onclick="restaurarUrlPadrao()">Restaurar Padrão</button>
+          </div>
+        </div>
+
+        <div class="config-error-msg" id="config-error-msg" style="display: none;"></div>
+      </div>
+    </div>
   </main>
 
-  <!-- Modal Detalhes + Histórico -->
+  <footer class="page-footer">
+    Painel Operacional Sony PXW-Z200 · Assinado por <span class="signature-name">Victor Cauã</span>
+  </footer>
+
+  <!-- Modal Detalhes + Chamados/Reparos + Histórico -->
   <div class="modal-overlay" id="modal-details">
     <div class="modal-container">
       <div class="modal-header">
@@ -511,6 +767,7 @@
       <div class="modal-body">
         <div class="modal-tabs">
           <button class="modal-tab-btn active" onclick="trocarAbaModal('tab-info', this)">Detalhes & Configurações</button>
+          <button class="modal-tab-btn" id="tab-btn-chamados" onclick="trocarAbaModal('tab-chamados', this)">Chamados & Reparos (0)</button>
           <button class="modal-tab-btn" id="tab-btn-historico" onclick="trocarAbaModal('tab-historico', this)">Histórico & Eventos (0)</button>
         </div>
 
@@ -525,6 +782,10 @@
             <div class="spec-item"><label>Firmware Inst.</label><span id="modal-fw">-</span></div>
             <div class="spec-item"><label>Licença ULMS</label><span id="modal-licenca">Ativa</span></div>
           </div>
+        </div>
+
+        <div class="tab-content" id="tab-chamados">
+          <div id="camera-service-records"></div>
         </div>
 
         <div class="tab-content" id="tab-historico">
@@ -604,8 +865,24 @@
   </div>
 
   <script>
-    // URL padrão vinculada para todos os usuários que abrirem ou logarem no painel
     const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwKX3ZyzSqUeiqY_erwPCYdD61A9cePnSYzSK4WdBdliYKD6zpJRfK_m2I0f2n32_mB/exec';
+    const ADMIN_LOGIN = 'vicaua';
+
+    const chamadosPorCamera = [
+      { entrada: '21/09/2026', chamado: 'WO0417568', pedidoTrabalho: 'WOT0408381', ativo: '349463', serial: '5002054', nomenclatura: 'JORN 10', defeito: 'Apresentando erro E91-260 e não deixa conectar a Wired Lan', garantia: 'Sim', status: 'Realizado a troca da placa principal', dataReparo: '06/11/2026', tempoReparo: '46' },
+      { entrada: '20/10/2026', chamado: 'WO0435819', pedidoTrabalho: 'WOT0426253', ativo: '349483', serial: '5001938', nomenclatura: 'JORN 04', defeito: 'Zoom superior com defeito', garantia: 'Sim', status: 'Necessário a troca do botão do zoom. Aguardando chegada da peça (Previsão de chegada 20 dias aproximadamente)', dataReparo: '26/11/2026', tempoReparo: '37' },
+      { entrada: '05/11/2026', chamado: 'WO0448605', pedidoTrabalho: 'WOT0438807', ativo: '349459', serial: '5001997', nomenclatura: 'JORN 03', defeito: 'Canal 2 do áudio com defeito', garantia: 'Sim', status: 'Realizado reset da câmera', dataReparo: '05/11/2026', tempoReparo: '0' },
+      { entrada: '06/11/2026', chamado: 'WO0449222', pedidoTrabalho: 'WOT0439445', ativo: '349454', serial: '5002050', nomenclatura: 'JORN 12', defeito: 'Viewfinder ocular não está funcionando', garantia: 'Sim', status: 'Sem defeito, testes funcionais ok', dataReparo: '06/11/2026', tempoReparo: '0' },
+      { entrada: '09/11/2026', chamado: 'WO0450516', pedidoTrabalho: 'WOT0440848', ativo: '349463', serial: '5002054', nomenclatura: 'JORN 10', defeito: 'Imagem piscando', garantia: 'Sim', status: 'O cabo flexível que liga a placa principal estava com mau contato', dataReparo: '10/11/2026', tempoReparo: '1' },
+      { entrada: '19/11/2026', chamado: 'WO0455222', pedidoTrabalho: 'WOT0446198', ativo: '349456', serial: '5002057', nomenclatura: 'JORN 13', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '23/11/2026', tempoReparo: '4' },
+      { entrada: '20/11/2026', chamado: 'WO0455395', pedidoTrabalho: 'WOT0446187', ativo: '349452', serial: '5002006', nomenclatura: 'JORN 07', defeito: 'Zoom superior com defeito', garantia: 'Sim', status: 'Necessário a troca do botão do zoom. Aguardando chegada da peça (Previsão de chegada 30 dias aproximadamente)', dataReparo: '-', tempoReparo: '-' },
+      { entrada: '24/11/2026', chamado: 'WO0457150', pedidoTrabalho: 'WOT0446868', ativo: '349459', serial: '5001997', nomenclatura: 'JORN 03', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '25/11/2026', tempoReparo: '1' },
+      { entrada: '24/11/2026', chamado: 'WO0457152', pedidoTrabalho: 'WOT0446867', ativo: '349468', serial: '5001607', nomenclatura: 'RESERVA 01', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '25/11/2026', tempoReparo: '1' },
+      { entrada: '30/11/2026', chamado: 'WO0459480', pedidoTrabalho: 'WOT0449153', ativo: '349469', serial: '5002000', nomenclatura: 'RESERVA 03', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '01/12/2026', tempoReparo: '1' },
+      { entrada: '30/11/2026', chamado: 'WO0459481', pedidoTrabalho: 'WOT0449154', ativo: '349483', serial: '5001938', nomenclatura: 'JORN 04', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '01/12/2026', tempoReparo: '1' },
+      { entrada: '02/12/2026', chamado: 'WO0466400', pedidoTrabalho: 'WOT0456471', ativo: '349463', serial: '5002054', nomenclatura: 'JORN 10', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '02/12/2026', tempoReparo: '1' },
+      { entrada: '02/12/2026', chamado: 'WO0466521', pedidoTrabalho: 'WOT0456470', ativo: '349473', serial: '5001998', nomenclatura: 'UP GN 03', defeito: 'Câmera foi resetada', garantia: 'Sim', status: 'Realizado configuração Databridge', dataReparo: '02/12/2026', tempoReparo: '1' }
+    ];
 
     let todasCameras = [];
     let filtroStatus = 'TODAS';
@@ -614,9 +891,7 @@
     let filtroKitAtual = 'TODOS';
     let indiceKitEmEdicao = null;
 
-    const urlSalva = (localStorage.getItem('globo_appscript_url') || '').trim();
-    let apiUrl = urlSalva || DEFAULT_URL;
-
+    let apiUrl = DEFAULT_URL;
     let usuarioAtual = JSON.parse(localStorage.getItem('globo_user_session') || 'null');
     let pollingInterval = null;
     let cameraAtualId = null;
@@ -629,15 +904,12 @@
       { categoria: 'Áudio', icone: '🎙️', nome: 'MD46', qtd: '1 un.', spec: 'MICROFONE BASTÃO COM FIO', obs: 'Microfone dinâmico cardioide para reportagem' },
       { categoria: 'Áudio', icone: '🎙️', nome: 'ECM-673', qtd: '1 un.', spec: 'MICROFONE DIRECIONAL', obs: 'Shotgun Sony montado no suporte da alça' },
       { categoria: 'Áudio', icone: '🎙️', nome: 'E835', qtd: '1 un.', spec: 'CÁPSULA DE MICROFONE', obs: 'Cápsula cardioide intercambiável para bastão SKM' },
-
       { categoria: 'Iluminação', icone: '💡', nome: 'LED-330X', qtd: '1 un.', spec: 'ILUMINADOR DE LED', obs: 'Iluminador principal bicolor para externa' },
       { categoria: 'Iluminação', icone: '💡', nome: 'AL-MX', qtd: '1 un.', spec: 'ILUMINADOR DE LED', obs: 'Mini LED Aputure compacto de alto CRI' },
-
       { categoria: 'Suporte & Tripé', icone: '🗼', nome: 'FLOWTECH 75', qtd: '1 un.', spec: 'TRIPÉ DE FIBRA DE CARBONO', obs: 'Pernas Sachtler de liberação rápida (75mm)' },
       { categoria: 'Suporte & Tripé', icone: '🗼', nome: 'FSB6', qtd: '1 un.', spec: 'CABEÇA FLUÍDA DE TRIPÉ', obs: 'Cabeça Sachtler FSB 6 com contrabalanceamento' },
       { categoria: 'Suporte & Tripé', icone: '🗼', nome: 'SACHTLER TOUCH & GO PLATE DV', qtd: '1 un.', spec: 'PLATE DE ENGATE RÁPIDO PARA TRIPÉ', obs: 'Fixado na base da câmera com parafusos 1/4" e 3/8"' },
       { categoria: 'Suporte & Tripé', icone: '🗼', nome: 'BAG FLOWTECH SACHTLER', qtd: '1 un.', spec: 'BOLSA DE TRIPÉ FLOWTECH', obs: 'Capa acolchoada para transporte do conjunto tripé' },
-
       { categoria: 'Câmera, Óptica & Transporte', icone: '📹', nome: 'PXW-Z280V', qtd: '1 un.', spec: 'CÂMERA PXW-Z280V', obs: 'Unidade de câmera XDCAM 4K 3CMOS 1/2"' },
       { categoria: 'Câmera, Óptica & Transporte', icone: '📹', nome: 'LOWEPRO PRO ROLLER X 200 AW', qtd: '1 un.', spec: 'BOLSA DE CÂMERA E ACESSÓRIOS', obs: 'Mala rígida com rodízios e capa All Weather' },
       { categoria: 'Câmera, Óptica & Transporte', icone: '📹', nome: 'VELLO 3.5" LCD HOOD', qtd: '1 un.', spec: 'PARASOL PARA DISPLAY DE CÂMERA', obs: 'Proteção contra reflexo solar no visor LCD' },
@@ -647,19 +919,64 @@
 
     let itensKit = JSON.parse(localStorage.getItem('globo_kit_z200_items_v2') || 'null') || JSON.parse(JSON.stringify(kitPadraoInicial));
 
+    function obterPerfisSalvos() {
+      return JSON.parse(localStorage.getItem('globo_perfis_usuarios_v1') || '[]');
+    }
+
+    function salvarPerfis(perfis) {
+      localStorage.setItem('globo_perfis_usuarios_v1', JSON.stringify(perfis));
+    }
+
+    function normalizarTexto(valor) {
+      return (valor || '').toString().trim().toUpperCase().replace(/\s+/g, ' ');
+    }
+
+    function obterChamadosDaCamera(cam) {
+      const ativoCam = normalizarTexto(cam.patrimonio_assettag);
+      const serialCam = normalizarTexto(cam.numero_serie);
+      const idCam = normalizarTexto(cam.id_camera);
+
+      return chamadosPorCamera.filter(item => {
+        const matchAtivo = ativoCam && normalizarTexto(item.ativo) === ativoCam;
+        const matchSerial = serialCam && normalizarTexto(item.serial) === serialCam;
+        const matchNome = idCam && normalizarTexto(item.nomenclatura) === idCam;
+        return matchAtivo || matchSerial || matchNome;
+      });
+    }
+
+    function obterUrlAtiva() {
+      const urlSalva = (localStorage.getItem('globo_appscript_url') || '').trim();
+      apiUrl = urlSalva || DEFAULT_URL;
+      return apiUrl;
+    }
+
+    function ehAdminVicaua() {
+      return usuarioAtual && (usuarioAtual.nome || '').trim().toLowerCase() === ADMIN_LOGIN;
+    }
+
+    function atualizarPermissaoConfig() {
+      const permitido = ehAdminVicaua();
+      const painel = document.getElementById('config-admin-panel');
+      const restrito = document.getElementById('config-restricted-msg');
+      if (painel) painel.style.display = permitido ? 'flex' : 'none';
+      if (restrito) restrito.style.display = permitido ? 'none' : 'block';
+    }
+
     window.onload = () => {
-      if (!usuarioAtual) {
+      if (!usuarioAtual || !usuarioAtual.nome) {
         document.getElementById('login-overlay').style.display = 'flex';
       } else {
         document.getElementById('login-overlay').style.display = 'none';
         document.getElementById('header-user-name').textContent = `${usuarioAtual.nome} · ${usuarioAtual.cargo}`;
       }
 
+      atualizarPermissaoConfig();
       renderizarKit();
+      renderizarSprint();
       iniciarRelogio();
 
-      apiUrl = (localStorage.getItem('globo_appscript_url') || '').trim() || DEFAULT_URL;
-      document.getElementById('script-url').value = apiUrl;
+      const atual = obterUrlAtiva();
+      document.getElementById('script-url').value = atual;
       iniciarConexao();
     };
 
@@ -672,91 +989,319 @@
       }, 1000);
     }
 
-    function alternarVisaoPrincipal(visao, btn) {
-      document.querySelectorAll('.nav-tab-pill').forEach(tab => tab.classList.remove('active'));
-      btn.classList.add('active');
-      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
-      document.getElementById(`view-${visao}`).classList.add('active');
-      if (visao === 'kit') renderizarKit();
+    function alternarModoAuth(modo) {
+      document.getElementById('tab-auth-login').classList.toggle('active', modo === 'login');
+      document.getElementById('tab-auth-register').classList.toggle('active', modo === 'register');
+      document.getElementById('panel-auth-login').classList.toggle('active', modo === 'login');
+      document.getElementById('panel-auth-register').classList.toggle('active', modo === 'register');
+      document.getElementById('login-feedback').textContent = '';
+      document.getElementById('reg-feedback').textContent = '';
+    }
+
+    function registrarNovoPerfil() {
+      const nome = document.getElementById('reg-username').value.trim();
+      const cargo = document.getElementById('reg-role').value;
+      const senha = document.getElementById('reg-password').value;
+      const confirma = document.getElementById('reg-password-confirm').value;
+      const fb = document.getElementById('reg-feedback');
+
+      fb.classList.remove('ok');
+      if (!nome) { fb.textContent = 'Informe o nome do colaborador.'; return; }
+      if (!senha || senha.length < 3) { fb.textContent = 'Crie uma senha com pelo menos 3 caracteres.'; return; }
+      if (senha !== confirma) { fb.textContent = 'As senhas não conferem.'; return; }
+
+      const perfis = obterPerfisSalvos();
+      const chave = `${nome.toLowerCase()}::${cargo.toLowerCase()}`;
+      const existenteIdx = perfis.findIndex(p => `${p.nome.toLowerCase()}::${p.cargo.toLowerCase()}` === chave);
+
+      const novoPerfil = { nome, cargo, senha };
+      if (existenteIdx >= 0) {
+        perfis[existenteIdx] = novoPerfil;
+      } else {
+        perfis.push(novoPerfil);
+      }
+      salvarPerfis(perfis);
+
+      usuarioAtual = { nome, cargo };
+      localStorage.setItem('globo_user_session', JSON.stringify(usuarioAtual));
+      document.getElementById('header-user-name').textContent = `${nome} · ${cargo}`;
+      document.getElementById('login-overlay').style.display = 'none';
+      atualizarPermissaoConfig();
+      iniciarConexao();
     }
 
     function efetuarLogin() {
-      const nome = document.getElementById('login-username').value.trim() || 'victor';
+      const nome = document.getElementById('login-username').value.trim();
       const cargo = document.getElementById('login-role').value;
-      usuarioAtual = { nome, cargo };
+      const senha = document.getElementById('login-password').value;
+      const fb = document.getElementById('login-feedback');
+
+      fb.classList.remove('ok');
+      if (!nome) { fb.textContent = 'Informe o nome do colaborador.'; return; }
+      if (!senha) { fb.textContent = 'Informe a senha do perfil.'; return; }
+
+      const perfis = obterPerfisSalvos();
+      const perfilEncontrado = perfis.find(
+        p => p.nome.toLowerCase() === nome.toLowerCase() && p.cargo.toLowerCase() === cargo.toLowerCase()
+      );
+
+      if (!perfilEncontrado) {
+        fb.textContent = 'Perfil não encontrado. Crie o perfil na aba "Criar Perfil".';
+        return;
+      }
+      if (perfilEncontrado.senha !== senha) {
+        fb.textContent = 'Senha incorreta para este perfil.';
+        return;
+      }
+
+      usuarioAtual = { nome: perfilEncontrado.nome, cargo: perfilEncontrado.cargo };
       localStorage.setItem('globo_user_session', JSON.stringify(usuarioAtual));
 
-      // Garante que qualquer usuário que logar já fique vinculado à URL padrão
-      apiUrl = (localStorage.getItem('globo_appscript_url') || '').trim() || DEFAULT_URL;
-      localStorage.setItem('globo_appscript_url', apiUrl);
-      document.getElementById('script-url').value = apiUrl;
+      const urlVinculada = obterUrlAtiva();
+      localStorage.setItem('globo_appscript_url', urlVinculada);
+      document.getElementById('script-url').value = urlVinculada;
 
-      document.getElementById('header-user-name').textContent = `${nome} · ${cargo}`;
+      document.getElementById('header-user-name').textContent = `${usuarioAtual.nome} · ${usuarioAtual.cargo}`;
       document.getElementById('login-overlay').style.display = 'none';
+      atualizarPermissaoConfig();
       iniciarConexao();
     }
 
     function fazerLogout() {
       localStorage.removeItem('globo_user_session');
-      location.reload();
+      usuarioAtual = null;
+      document.getElementById('login-password').value = '';
+      document.getElementById('login-feedback').textContent = '';
+      alternarModoAuth('login');
+      document.getElementById('login-overlay').style.display = 'flex';
     }
 
-    function toggleConfigBar() {
-      document.getElementById('config-bar').classList.toggle('show');
+    function alternarVisaoPrincipal(visao, btn) {
+      document.querySelectorAll('.nav-tab-pill').forEach(tab => tab.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
+      document.getElementById(`view-${visao}`).classList.add('active');
+      if (visao === 'kit') renderizarKit();
+      if (visao === 'sprint') renderizarSprint();
+      if (visao === 'config') atualizarPermissaoConfig();
+    }
+
+    function mostrarErroConfig(msg) {
+      const el = document.getElementById('config-error-msg');
+      if (!el) return;
+      if (msg) {
+        el.textContent = msg;
+        el.style.display = 'block';
+      } else {
+        el.textContent = '';
+        el.style.display = 'none';
+      }
     }
 
     function salvarApiUrl() {
+      if (!ehAdminVicaua()) return alert('Acesso restrito ao login vicaua.');
       const url = document.getElementById('script-url').value.trim();
       if (!url) return alert('Insira uma URL válida');
       apiUrl = url;
       localStorage.setItem('globo_appscript_url', apiUrl);
-      toggleConfigBar();
+      mostrarErroConfig('');
       iniciarConexao();
     }
 
     function restaurarUrlPadrao() {
+      if (!ehAdminVicaua()) return alert('Acesso restrito ao login vicaua.');
       apiUrl = DEFAULT_URL;
       localStorage.setItem('globo_appscript_url', DEFAULT_URL);
       document.getElementById('script-url').value = DEFAULT_URL;
-      toggleConfigBar();
+      mostrarErroConfig('');
       iniciarConexao();
     }
 
     function iniciarConexao() {
+      obterUrlAtiva();
       buscarDados();
       if (pollingInterval) clearInterval(pollingInterval);
-      pollingInterval = setInterval(buscarDados, 5000);
+      pollingInterval = setInterval(buscarDados, 10000);
+    }
+
+    function buscarViaJsonp(endpoint) {
+      return new Promise((resolve, reject) => {
+        const callbackName = 'globoJsonpCb_' + Date.now() + '_' + Math.floor(Math.random() * 1000);
+        const sep = endpoint.includes('?') ? '&' : '?';
+        const script = document.createElement('script');
+        const timer = setTimeout(() => {
+          cleanup();
+          reject(new Error('Tempo esgotado no fallback JSONP'));
+        }, 8000);
+
+        function cleanup() {
+          clearTimeout(timer);
+          if (script.parentNode) script.parentNode.removeChild(script);
+          try { delete window[callbackName]; } catch (e) { window[callbackName] = undefined; }
+        }
+
+        window[callbackName] = (data) => {
+          cleanup();
+          resolve(data);
+        };
+
+        script.onerror = () => {
+          cleanup();
+          reject(new Error('Falha ao carregar script JSONP'));
+        };
+
+        script.src = `${endpoint}${sep}callback=${callbackName}`;
+        document.body.appendChild(script);
+      });
+    }
+
+    function processarDadosRecebidos(dadosBrutos) {
+      const lista = Array.isArray(dadosBrutos)
+        ? dadosBrutos
+        : (Array.isArray(dadosBrutos?.data) ? dadosBrutos.data : []);
+
+      const unicasMap = new Map();
+      lista.forEach(cam => {
+        const chave = (cam.id_camera || cam.patrimonio_assettag || Math.random()).toString().trim();
+        if (chave) unicasMap.set(chave, cam);
+      });
+      todasCameras = Array.from(unicasMap.values());
+
+      const syncDot = document.getElementById('sync-dot');
+      const syncText = document.getElementById('sync-text');
+      if (syncDot) syncDot.classList.remove('error');
+      if (syncText) {
+        syncText.style.color = '#00e676';
+        syncText.textContent = 'Ao vivo';
+      }
+      mostrarErroConfig('');
+
+      document.getElementById('fleet-sub-info').textContent = `Jornalismo SP · atualizado às ${new Date().toLocaleTimeString('pt-BR')}`;
+
+      atualizarAnalyticsEDashboard(todasCameras);
+      filtrarEExibir();
     }
 
     async function buscarDados() {
       const syncDot = document.getElementById('sync-dot');
       const syncText = document.getElementById('sync-text');
+      const endpoint = obterUrlAtiva();
 
       try {
-        const response = await fetch(apiUrl);
-        if (!response.ok) throw new Error('Erro na rede');
-        
+        const response = await fetch(endpoint, { redirect: 'follow' });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const dadosBrutos = await response.json();
-        const unicasMap = new Map();
-        dadosBrutos.forEach(cam => {
-          const chave = (cam.id_camera || cam.patrimonio_assettag || Math.random()).toString().trim();
-          if (chave) unicasMap.set(chave, cam);
-        });
-        todasCameras = Array.from(unicasMap.values());
-
-        syncDot.classList.remove('error');
-        syncText.style.color = '#00e676';
-        syncText.textContent = 'Ao vivo';
-
-        document.getElementById('fleet-sub-info').textContent = `Jornalismo SP · atualizado às ${new Date().toLocaleTimeString('pt-BR')}`;
-
-        atualizarAnalyticsEDashboard(todasCameras);
-        filtrarEExibir();
+        processarDadosRecebidos(dadosBrutos);
       } catch (err) {
-        syncDot.classList.add('error');
-        syncText.style.color = '#ff1744';
-        syncText.textContent = 'Erro de Conexão';
+        try {
+          const dadosJsonp = await buscarViaJsonp(endpoint);
+          processarDadosRecebidos(dadosJsonp);
+        } catch (jsonpErr) {
+          if (syncDot) syncDot.classList.add('error');
+          if (syncText) {
+            syncText.style.color = '#ff1744';
+            syncText.textContent = 'Erro de Conexão';
+          }
+          mostrarErroConfig(`Falha ao conectar em ${endpoint}. Verifique se o Apps Script está publicado como "Qualquer pessoa".`);
+        }
       }
+    }
+
+    function extrairAnoMes(dataBr) {
+      const partes = (dataBr || '').split('/');
+      if (partes.length === 3) {
+        const mes = partes[1].padStart(2, '0');
+        const ano = partes[2].trim();
+        return `${ano}-${mes}`;
+      }
+      return '';
+    }
+
+    function renderizarSprint() {
+      const mesSelecionado = document.getElementById('sprint-month-select')?.value || '2026-11';
+      const registrosMes = chamadosPorCamera.filter(item => extrairAnoMes(item.entrada) === mesSelecionado);
+
+      const camerasMap = new Map();
+      const problemasMap = new Map();
+      let somaDias = 0;
+      let qtdDias = 0;
+
+      registrosMes.forEach(reg => {
+        const camKey = `${reg.nomenclatura} (Ativo ${reg.ativo} · Serial ${reg.serial})`;
+        if (!camerasMap.has(camKey)) {
+          camerasMap.set(camKey, { nome: camKey, qtd: 0, defeitos: new Set() });
+        }
+        const cEntry = camerasMap.get(camKey);
+        cEntry.qtd += 1;
+        cEntry.defeitos.add(reg.defeito);
+
+        const probKey = reg.defeito;
+        if (!problemasMap.has(probKey)) {
+          problemasMap.set(probKey, { defeito: probKey, qtd: 0, cameras: new Set() });
+        }
+        const pEntry = problemasMap.get(probKey);
+        pEntry.qtd += 1;
+        pEntry.cameras.add(reg.nomenclatura);
+
+        const diasNum = Number(reg.tempoReparo);
+        if (!Number.isNaN(diasNum) && reg.tempoReparo !== '-') {
+          somaDias += diasNum;
+          qtdDias += 1;
+        }
+      });
+
+      const rankingCameras = Array.from(camerasMap.values()).sort((a, b) => b.qtd - a.qtd);
+      const rankingProblemas = Array.from(problemasMap.values()).sort((a, b) => b.qtd - a.qtd);
+
+      document.getElementById('sprint-total-chamados').textContent = registrosMes.length;
+      document.getElementById('sprint-total-cameras').textContent = rankingCameras.length;
+      document.getElementById('sprint-top-camera').textContent = rankingCameras[0]
+        ? `${rankingCameras[0].nome.split(' ')[0]} ${rankingCameras[0].nome.split(' ')[1] || ''} (${rankingCameras[0].qtd})`
+        : '-';
+      document.getElementById('sprint-avg-reparo').textContent = qtdDias > 0
+        ? `${(somaDias / qtdDias).toFixed(1)}d`
+        : '0d';
+
+      const topCamEl = document.getElementById('sprint-top-cameras-list');
+      topCamEl.innerHTML = rankingCameras.length === 0
+        ? '<div class="empty-state">Sem ocorrências registradas neste mês.</div>'
+        : rankingCameras.map((c, idx) => `
+            <div class="ranking-row">
+              <div class="ranking-row-top">
+                <span class="ranking-name">#${idx + 1} · ${c.nome}</span>
+                <span class="ranking-pill">${c.qtd} ${c.qtd === 1 ? 'ocorrência' : 'ocorrências'}</span>
+              </div>
+              <div class="ranking-sub">Defeitos: ${Array.from(c.defeitos).join(' · ')}</div>
+            </div>
+          `).join('');
+
+      const topProbEl = document.getElementById('sprint-top-problems-list');
+      topProbEl.innerHTML = rankingProblemas.length === 0
+        ? '<div class="empty-state">Sem problemas registrados neste mês.</div>'
+        : rankingProblemas.map((p, idx) => `
+            <div class="ranking-row">
+              <div class="ranking-row-top">
+                <span class="ranking-name">#${idx + 1} · ${p.defeito}</span>
+                <span class="ranking-pill">${p.qtd} ${p.qtd === 1 ? 'vez' : 'vezes'}</span>
+              </div>
+              <div class="ranking-sub">Câmeras: ${Array.from(p.cameras).join(', ')}</div>
+            </div>
+          `).join('');
+
+      const tbody = document.getElementById('sprint-table-body');
+      tbody.innerHTML = registrosMes.length === 0
+        ? '<tr><td colspan="7" class="empty-state">Nenhum registro encontrado para o mês selecionado.</td></tr>'
+        : registrosMes.map(r => `
+            <tr>
+              <td>${r.entrada}</td>
+              <td><strong>${r.chamado}</strong></td>
+              <td><strong>${r.nomenclatura}</strong></td>
+              <td>${r.ativo} / ${r.serial}</td>
+              <td>${r.defeito}</td>
+              <td>${r.status}</td>
+              <td>${r.tempoReparo === '-' ? '-' : `${r.tempoReparo}d`}</td>
+            </tr>
+          `).join('');
     }
 
     function atualizarAnalyticsEDashboard(cameras) {
@@ -895,7 +1440,10 @@
 
         let bateuLocal = filtroLocal ? (local === filtroLocal) : true;
 
-        const textoCam = `${cam.id_camera || ''} ${cam.modelo || ''} ${cam.site_nucleo || ''} ${cam.localizacao_detalhada || ''} ${cam.responsavel_coleta || ''} ${cam.patrimonio_assettag || ''}`.toLowerCase();
+        const chamadosCam = obterChamadosDaCamera(cam);
+        const textoChamados = chamadosCam.map(ch => `${ch.chamado} ${ch.pedidoTrabalho} ${ch.defeito} ${ch.status}`).join(' ');
+
+        const textoCam = `${cam.id_camera || ''} ${cam.modelo || ''} ${cam.site_nucleo || ''} ${cam.localizacao_detalhada || ''} ${cam.responsavel_coleta || ''} ${cam.patrimonio_assettag || ''} ${cam.numero_serie || ''} ${textoChamados}`.toLowerCase();
         return bateuStatus && bateuLocal && textoCam.includes(termo);
       });
 
@@ -911,6 +1459,11 @@
           const statusRaw = (cam.status_operacional || 'STANDBY').toUpperCase();
           let statusClass = statusRaw.toLowerCase().replace(' ', '-').replace('ção', 'cao');
           if (statusRaw.includes('Z280') || statusRaw.includes('DESATIVADA')) statusClass = 'desconectada';
+
+          const chamadosCam = obterChamadosDaCamera(cam);
+          const badgeChamados = chamadosCam.length > 0
+            ? `<span class="service-badge-pill">${chamadosCam.length} ${chamadosCam.length === 1 ? 'chamado' : 'chamados'}</span>`
+            : '';
 
           return `
             <div class="camera-card" onclick="abrirModalPorObjeto(${JSON.stringify(cam).replace(/"/g, '&quot;')})">
@@ -929,7 +1482,10 @@
               </div>
               <div class="card-footer">
                 <span>Resp: <strong>${cam.responsavel_coleta || 'N/A'}</strong></span>
-                <span>FW: <strong>${cam.versao_firmware || 'V2.05'}</strong></span>
+                <div style="display:flex; align-items:center; gap:6px;">
+                  ${badgeChamados}
+                  <span>FW: <strong>${cam.versao_firmware || 'V2.05'}</strong></span>
+                </div>
               </div>
             </div>
           `;
@@ -956,6 +1512,50 @@
           `;
         }).join('');
       }
+    }
+
+    function renderizarChamadosDaCamera(cam) {
+      const chamadosCam = obterChamadosDaCamera(cam);
+      const container = document.getElementById('camera-service-records');
+      document.getElementById('tab-btn-chamados').textContent = `Chamados & Reparos (${chamadosCam.length})`;
+
+      if (chamadosCam.length === 0) {
+        container.innerHTML = '<div class="empty-state">Nenhum chamado ou reparo registrado para esta câmera.</div>';
+        return;
+      }
+
+      container.innerHTML = chamadosCam.map(item => `
+        <div class="service-record-card">
+          <div class="service-record-top">
+            <div class="service-record-codes">Chamado: ${item.chamado} · Pedido: ${item.pedidoTrabalho}</div>
+            <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+              <span class="service-pill-warranty">Garantia: ${item.garantia}</span>
+              <span class="service-record-dates">Entrada: <strong>${item.entrada}</strong></span>
+            </div>
+          </div>
+
+          <div class="service-grid-info">
+            <div class="service-box-detail">
+              <label>Ativo / Serial / Nomenclatura</label>
+              <p>Ativo <strong>${item.ativo}</strong> · Serial <strong>${item.serial}</strong> · <strong>${item.nomenclatura}</strong></p>
+            </div>
+            <div class="service-box-detail">
+              <label>Data de Reparo / Tempo</label>
+              <p>Reparo: <strong>${item.dataReparo}</strong> · Tempo: <strong>${item.tempoReparo === '-' ? '-' : `${item.tempoReparo} dia(s)`}</strong></p>
+            </div>
+          </div>
+
+          <div class="service-box-detail">
+            <label>Defeito</label>
+            <p>${item.defeito}</p>
+          </div>
+
+          <div class="service-box-detail">
+            <label>Status / Tratativa</label>
+            <p>${item.status}</p>
+          </div>
+        </div>
+      `).join('');
     }
 
     function setFiltroKit(categoria, btn) {
@@ -1113,7 +1713,8 @@
       document.getElementById('modal-local').textContent = cam.localizacao_detalhada || 'N/A';
       document.getElementById('modal-resp').textContent = cam.responsavel_coleta || 'N/A';
       document.getElementById('modal-fw').textContent = cam.versao_firmware || 'V2.05';
-      carregarHistorico();
+      renderizarChamadosDaCamera(cam);
+      carregarHistorico(cam);
       document.getElementById('modal-details').classList.add('active');
     }
 
@@ -1126,16 +1727,27 @@
       document.getElementById(tabId).classList.add('active');
     }
 
-    function carregarHistorico() {
+    function carregarHistorico(cam = null) {
       const storageKey = `globo_cam_history_${cameraAtualId}`;
-      const historico = JSON.parse(localStorage.getItem(storageKey) || '[]');
-      document.getElementById('tab-btn-historico').textContent = `Histórico & Eventos (${historico.length})`;
+      const historicoLocal = JSON.parse(localStorage.getItem(storageKey) || '[]');
+      const chamadosCam = cam ? obterChamadosDaCamera(cam) : [];
+
+      const chamadosComoEventos = chamadosCam.map(ch => ({
+        usuario: 'Assistência Técnica',
+        cargo: ch.chamado,
+        dataHora: ch.entrada,
+        tipo: `Reparo (${ch.pedidoTrabalho})`,
+        descricao: `Defeito: ${ch.defeito} | Status: ${ch.status} | Reparo: ${ch.dataReparo} (${ch.tempoReparo === '-' ? 'sem prazo fechado' : `${ch.tempoReparo}d`})`
+      }));
+
+      const historicoCombinado = [...historicoLocal, ...chamadosComoEventos];
+      document.getElementById('tab-btn-historico').textContent = `Histórico & Eventos (${historicoCombinado.length})`;
       const timeline = document.getElementById('history-timeline');
-      if (historico.length === 0) {
+      if (historicoCombinado.length === 0) {
         timeline.innerHTML = '<div class="empty-state">Nenhum evento registrado.</div>';
         return;
       }
-      timeline.innerHTML = historico.map(item => `
+      timeline.innerHTML = historicoCombinado.map(item => `
         <div class="history-card-item">
           <div class="history-item-header">
             <span class="history-user">${item.usuario} [${item.cargo}]</span>
@@ -1158,7 +1770,8 @@
       historico.unshift({ usuario: usuarioAtual.nome, cargo: usuarioAtual.cargo, dataHora: dataFormatada, tipo, descricao: desc });
       localStorage.setItem(storageKey, JSON.stringify(historico));
       document.getElementById('event-desc').value = '';
-      carregarHistorico();
+      const camAtual = todasCameras.find(c => (c.id_camera || c.patrimonio_assettag || 'DEFAULT') === cameraAtualId) || null;
+      carregarHistorico(camAtual);
     }
   </script>
 </body>
