@@ -24,7 +24,7 @@
     /* Tela de Login / Registro */
     .login-overlay {
       position: fixed; top: 0; left: 0; right: 0; bottom: 0;
-      background: rgba(15, 17, 21, 0.96); backdrop-filter: blur(16px);
+      background: rgba(15, 17, 21, 0.97); backdrop-filter: blur(16px);
       display: flex; justify-content: center; align-items: center; z-index: 2000; padding: 1rem;
     }
     .login-card {
@@ -58,7 +58,6 @@
     }
     .btn-login:hover { opacity: 0.92; }
     .auth-feedback { font-size: 0.78rem; color: #ff8a80; text-align: left; min-height: 18px; }
-    .auth-feedback.ok { color: #00e676; }
 
     /* Header */
     header {
@@ -405,7 +404,7 @@
             <circle cx="16.5" cy="16.5" r="1.4" fill="#ffffff" />
           </svg>
         </div>
-        <h2 style="font-size: 1.3rem;">Painel de Controle <br><span class="sony-tag">Sony Z200</span></h2>
+        <h2 style="font-size: 1.3rem;">Verificação de Perfil <br><span class="sony-tag">Sony Z200</span></h2>
       </div>
 
       <div class="auth-switch-tabs">
@@ -417,7 +416,7 @@
       <div class="auth-panel active" id="panel-auth-login">
         <div class="login-input-group">
           <label>Nome do Colaborador</label>
-          <input type="text" id="login-username" autocomplete="username">
+          <input type="text" id="login-username" autocomplete="off">
         </div>
         <div class="login-input-group">
           <label>Equipe</label>
@@ -428,10 +427,10 @@
         </div>
         <div class="login-input-group">
           <label>Senha</label>
-          <input type="password" id="login-password" autocomplete="current-password">
+          <input type="password" id="login-password" autocomplete="new-password">
         </div>
         <div class="auth-feedback" id="login-feedback"></div>
-        <button type="button" class="btn-login" onclick="efetuarLogin()">Acessar Painel</button>
+        <button type="button" class="btn-login" onclick="efetuarLogin()">Verificar e Acessar</button>
       </div>
 
       <!-- Painel Criar Perfil -->
@@ -478,7 +477,7 @@
     <div class="header-pill-container">
       <div class="pill-item" onclick="fazerLogout()" title="Trocar Usuário ou Registrar Perfil">
         <div class="user-avatar-badge">👤</div>
-        <span id="header-user-name" style="color: #fff; font-weight: 700;">Usuário</span>
+        <span id="header-user-name" style="color: #fff; font-weight: 700;">Bloqueado</span>
       </div>
       <button class="nav-tab-pill active" id="nav-btn-frota" onclick="alternarVisaoPrincipal('frota', this)">
         🎥 Frota Z200
@@ -867,6 +866,9 @@
   <script>
     const DEFAULT_URL = 'https://script.google.com/macros/s/AKfycbwKX3ZyzSqUeiqY_erwPCYdD61A9cePnSYzSK4WdBdliYKD6zpJRfK_m2I0f2n32_mB/exec';
     const ADMIN_LOGIN = 'vicaua';
+    const PERFIS_INICIAIS = [
+      { nome: 'vicaua', cargo: 'CMI', senha: '123' }
+    ];
 
     const chamadosPorCamera = [
       { entrada: '21/09/2026', chamado: 'WO0417568', pedidoTrabalho: 'WOT0408381', ativo: '349463', serial: '5002054', nomenclatura: 'JORN 10', defeito: 'Apresentando erro E91-260 e não deixa conectar a Wired Lan', garantia: 'Sim', status: 'Realizado a troca da placa principal', dataReparo: '06/11/2026', tempoReparo: '46' },
@@ -892,7 +894,7 @@
     let indiceKitEmEdicao = null;
 
     let apiUrl = DEFAULT_URL;
-    let usuarioAtual = JSON.parse(localStorage.getItem('globo_user_session') || 'null');
+    let usuarioAtual = null;
     let pollingInterval = null;
     let cameraAtualId = null;
 
@@ -920,7 +922,12 @@
     let itensKit = JSON.parse(localStorage.getItem('globo_kit_z200_items_v2') || 'null') || JSON.parse(JSON.stringify(kitPadraoInicial));
 
     function obterPerfisSalvos() {
-      return JSON.parse(localStorage.getItem('globo_perfis_usuarios_v1') || '[]');
+      const salvos = JSON.parse(localStorage.getItem('globo_perfis_usuarios_v1') || 'null');
+      if (!Array.isArray(salvos) || salvos.length === 0) {
+        localStorage.setItem('globo_perfis_usuarios_v1', JSON.stringify(PERFIS_INICIAIS));
+        return [...PERFIS_INICIAIS];
+      }
+      return salvos;
     }
 
     function salvarPerfis(perfis) {
@@ -963,12 +970,14 @@
     }
 
     window.onload = () => {
-      if (!usuarioAtual || !usuarioAtual.nome) {
-        document.getElementById('login-overlay').style.display = 'flex';
-      } else {
-        document.getElementById('login-overlay').style.display = 'none';
-        document.getElementById('header-user-name').textContent = `${usuarioAtual.nome} · ${usuarioAtual.cargo}`;
-      }
+      // Sempre exige verificação de perfil ao abrir o link
+      sessionStorage.removeItem('globo_session_verified');
+      localStorage.removeItem('globo_user_session');
+      usuarioAtual = null;
+      obterPerfisSalvos();
+
+      document.getElementById('header-user-name').textContent = 'Bloqueado';
+      document.getElementById('login-overlay').style.display = 'flex';
 
       atualizarPermissaoConfig();
       renderizarKit();
@@ -977,7 +986,6 @@
 
       const atual = obterUrlAtiva();
       document.getElementById('script-url').value = atual;
-      iniciarConexao();
     };
 
     function iniciarRelogio() {
@@ -998,6 +1006,16 @@
       document.getElementById('reg-feedback').textContent = '';
     }
 
+    function liberarAcessoVerificado(perfil) {
+      usuarioAtual = { nome: perfil.nome, cargo: perfil.cargo };
+      sessionStorage.setItem('globo_session_verified', 'true');
+      document.getElementById('header-user-name').textContent = `${usuarioAtual.nome} · ${usuarioAtual.cargo}`;
+      document.getElementById('login-overlay').style.display = 'none';
+      document.getElementById('script-url').value = obterUrlAtiva();
+      atualizarPermissaoConfig();
+      iniciarConexao();
+    }
+
     function registrarNovoPerfil() {
       const nome = document.getElementById('reg-username').value.trim();
       const cargo = document.getElementById('reg-role').value;
@@ -1005,7 +1023,6 @@
       const confirma = document.getElementById('reg-password-confirm').value;
       const fb = document.getElementById('reg-feedback');
 
-      fb.classList.remove('ok');
       if (!nome) { fb.textContent = 'Informe o nome do colaborador.'; return; }
       if (!senha || senha.length < 3) { fb.textContent = 'Crie uma senha com pelo menos 3 caracteres.'; return; }
       if (senha !== confirma) { fb.textContent = 'As senhas não conferem.'; return; }
@@ -1021,13 +1038,7 @@
         perfis.push(novoPerfil);
       }
       salvarPerfis(perfis);
-
-      usuarioAtual = { nome, cargo };
-      localStorage.setItem('globo_user_session', JSON.stringify(usuarioAtual));
-      document.getElementById('header-user-name').textContent = `${nome} · ${cargo}`;
-      document.getElementById('login-overlay').style.display = 'none';
-      atualizarPermissaoConfig();
-      iniciarConexao();
+      liberarAcessoVerificado(novoPerfil);
     }
 
     function efetuarLogin() {
@@ -1036,7 +1047,6 @@
       const senha = document.getElementById('login-password').value;
       const fb = document.getElementById('login-feedback');
 
-      fb.classList.remove('ok');
       if (!nome) { fb.textContent = 'Informe o nome do colaborador.'; return; }
       if (!senha) { fb.textContent = 'Informe a senha do perfil.'; return; }
 
@@ -1054,29 +1064,27 @@
         return;
       }
 
-      usuarioAtual = { nome: perfilEncontrado.nome, cargo: perfilEncontrado.cargo };
-      localStorage.setItem('globo_user_session', JSON.stringify(usuarioAtual));
-
-      const urlVinculada = obterUrlAtiva();
-      localStorage.setItem('globo_appscript_url', urlVinculada);
-      document.getElementById('script-url').value = urlVinculada;
-
-      document.getElementById('header-user-name').textContent = `${usuarioAtual.nome} · ${usuarioAtual.cargo}`;
-      document.getElementById('login-overlay').style.display = 'none';
-      atualizarPermissaoConfig();
-      iniciarConexao();
+      liberarAcessoVerificado(perfilEncontrado);
     }
 
     function fazerLogout() {
-      localStorage.removeItem('globo_user_session');
+      sessionStorage.removeItem('globo_session_verified');
+      if (pollingInterval) clearInterval(pollingInterval);
       usuarioAtual = null;
+      document.getElementById('header-user-name').textContent = 'Bloqueado';
+      document.getElementById('login-username').value = '';
       document.getElementById('login-password').value = '';
       document.getElementById('login-feedback').textContent = '';
       alternarModoAuth('login');
+      atualizarPermissaoConfig();
       document.getElementById('login-overlay').style.display = 'flex';
     }
 
     function alternarVisaoPrincipal(visao, btn) {
+      if (!usuarioAtual) {
+        document.getElementById('login-overlay').style.display = 'flex';
+        return;
+      }
       document.querySelectorAll('.nav-tab-pill').forEach(tab => tab.classList.remove('active'));
       if (btn) btn.classList.add('active');
       document.querySelectorAll('.view-section').forEach(sec => sec.classList.remove('active'));
@@ -1118,6 +1126,7 @@
     }
 
     function iniciarConexao() {
+      if (!usuarioAtual) return;
       obterUrlAtiva();
       buscarDados();
       if (pollingInterval) clearInterval(pollingInterval);
