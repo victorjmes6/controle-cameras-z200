@@ -227,6 +227,33 @@
     .data-table tr:hover { background: rgba(255,255,255,0.02); cursor: pointer; }
 
     /* Aba Sprint (Relatório Mensal) */
+    .sprint-actions-group { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .btn-copy-sprint {
+      background: rgba(37, 99, 235, 0.18);
+      border: 1px solid rgba(59, 130, 246, 0.45);
+      color: #93c5fd;
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s;
+    }
+    .btn-copy-sprint:hover { background: var(--globo-blue); color: #fff; border-color: var(--globo-blue); }
+    .btn-copy-sprint.copied {
+      background: rgba(0, 230, 118, 0.18);
+      border-color: rgba(0, 230, 118, 0.45);
+      color: #00e676;
+    }
+    .sprint-copy-status {
+      font-size: 0.78rem;
+      color: #00e676;
+      font-weight: 600;
+      display: none;
+    }
     .sprint-summary-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 1.5rem;
     }
@@ -609,6 +636,12 @@
           <div class="section-main-title">Relatório Mensal da Sprint</div>
           <div class="section-sub-title" id="sprint-subtitle">Consolidado mensal de câmeras com mais ocorrências e problemas mais frequentes para gerente e gestor</div>
         </div>
+        <div class="sprint-actions-group">
+          <span class="sprint-copy-status" id="sprint-copy-status">Resumo copiado para a área de transferência!</span>
+          <button type="button" class="btn-copy-sprint" id="btn-copy-sprint" onclick="copiarResumoSprint()">
+            📋 Copiar Resumo do Mês
+          </button>
+        </div>
       </div>
 
       <div class="controls-bar-ref">
@@ -892,6 +925,7 @@
     let modoVisualizacao = 'cards';
     let filtroKitAtual = 'TODOS';
     let indiceKitEmEdicao = null;
+    let resumoSprintAtualTexto = '';
 
     let apiUrl = DEFAULT_URL;
     let usuarioAtual = null;
@@ -970,7 +1004,6 @@
     }
 
     window.onload = () => {
-      // Sempre exige verificação de perfil ao abrir o link
       sessionStorage.removeItem('globo_session_verified');
       localStorage.removeItem('globo_user_session');
       usuarioAtual = null;
@@ -1226,8 +1259,91 @@
       return '';
     }
 
+    function montarTextoResumoSprint(mesLabel, registrosMes, rankingCameras, rankingProblemas, mediaReparo) {
+      if (registrosMes.length === 0) {
+        return `Resumo Sprint — ${mesLabel} (Frota Sony PXW-Z200)\n\nNenhum chamado ou ocorrência registrada neste período.`;
+      }
+
+      const linhasCameras = rankingCameras.map((c, idx) =>
+        `${idx + 1}. ${c.nome}: ${c.qtd} ${c.qtd === 1 ? 'ocorrência' : 'ocorrências'} (${Array.from(c.defeitos).join('; ')})`
+      ).join('\n');
+
+      const linhasProblemas = rankingProblemas.map((p, idx) =>
+        `${idx + 1}. ${p.defeito}: ${p.qtd} ${p.qtd === 1 ? 'vez' : 'vezes'} (${Array.from(p.cameras).join(', ')})`
+      ).join('\n');
+
+      const linhasChamados = registrosMes.map(r =>
+        `${r.entrada} | ${r.chamado} | ${r.nomenclatura} (Ativo ${r.ativo}) — ${r.defeito} | Status: ${r.status}${r.tempoReparo !== '-' ? ` (${r.tempoReparo}d)` : ''}`
+      ).join('\n');
+
+      return [
+        `Resumo Mensal Sprint — ${mesLabel} | Frota Sony PXW-Z200`,
+        ``,
+        `Visão Geral: ${registrosMes.length} ${registrosMes.length === 1 ? 'chamado registrado' : 'chamados registrados'}, ${rankingCameras.length} ${rankingCameras.length === 1 ? 'câmera afetada' : 'câmeras afetadas'} e tempo médio de reparo de ${mediaReparo}.`,
+        ``,
+        `Câmeras com mais ocorrências:`,
+        linhasCameras,
+        ``,
+        `Problemas mais frequentes:`,
+        linhasProblemas,
+        ``,
+        `Detalhamento dos chamados:`,
+        linhasChamados
+      ].join('\n');
+    }
+
+    function copiarResumoSprint() {
+      if (!resumoSprintAtualTexto) return;
+
+      const btn = document.getElementById('btn-copy-sprint');
+      const statusEl = document.getElementById('sprint-copy-status');
+
+      const confirmarCopia = () => {
+        if (btn) {
+          btn.classList.add('copied');
+          btn.textContent = '✅ Resumo Copiado';
+        }
+        if (statusEl) statusEl.style.display = 'inline';
+
+        setTimeout(() => {
+          if (btn) {
+            btn.classList.remove('copied');
+            btn.textContent = '📋 Copiar Resumo do Mês';
+          }
+          if (statusEl) statusEl.style.display = 'none';
+        }, 3000);
+      };
+
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(resumoSprintAtualTexto)
+          .then(confirmarCopia)
+          .catch(() => copiarTextoFallback(resumoSprintAtualTexto, confirmarCopia));
+      } else {
+        copiarTextoFallback(resumoSprintAtualTexto, confirmarCopia);
+      }
+    }
+
+    function copiarTextoFallback(texto, callbackSucesso) {
+      const textarea = document.createElement('textarea');
+      textarea.value = texto;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.focus();
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        if (callbackSucesso) callbackSucesso();
+      } catch (e) {
+        console.error('Não foi possível copiar o resumo automaticamente.', e);
+      }
+      document.body.removeChild(textarea);
+    }
+
     function renderizarSprint() {
-      const mesSelecionado = document.getElementById('sprint-month-select')?.value || '2026-11';
+      const selectEl = document.getElementById('sprint-month-select');
+      const mesSelecionado = selectEl?.value || '2026-11';
+      const mesLabel = selectEl?.options[selectEl.selectedIndex]?.text || mesSelecionado;
       const registrosMes = chamadosPorCamera.filter(item => extrairAnoMes(item.entrada) === mesSelecionado);
 
       const camerasMap = new Map();
@@ -1261,15 +1377,22 @@
 
       const rankingCameras = Array.from(camerasMap.values()).sort((a, b) => b.qtd - a.qtd);
       const rankingProblemas = Array.from(problemasMap.values()).sort((a, b) => b.qtd - a.qtd);
+      const mediaReparoStr = qtdDias > 0 ? `${(somaDias / qtdDias).toFixed(1)}d` : '0d';
+
+      resumoSprintAtualTexto = montarTextoResumoSprint(
+        mesLabel,
+        registrosMes,
+        rankingCameras,
+        rankingProblemas,
+        mediaReparoStr
+      );
 
       document.getElementById('sprint-total-chamados').textContent = registrosMes.length;
       document.getElementById('sprint-total-cameras').textContent = rankingCameras.length;
       document.getElementById('sprint-top-camera').textContent = rankingCameras[0]
         ? `${rankingCameras[0].nome.split(' ')[0]} ${rankingCameras[0].nome.split(' ')[1] || ''} (${rankingCameras[0].qtd})`
         : '-';
-      document.getElementById('sprint-avg-reparo').textContent = qtdDias > 0
-        ? `${(somaDias / qtdDias).toFixed(1)}d`
-        : '0d';
+      document.getElementById('sprint-avg-reparo').textContent = mediaReparoStr;
 
       const topCamEl = document.getElementById('sprint-top-cameras-list');
       topCamEl.innerHTML = rankingCameras.length === 0
